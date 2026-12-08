@@ -267,7 +267,7 @@ class MainActivity : ComponentActivity() {
         c.isAppearanceLightNavigationBars = light
     }
 
-    private fun setImmersive(on: Boolean) {
+    private fun applyImmersive(on: Boolean) {
         immersive = on
         val c = WindowInsetsControllerCompat(window, window.decorView)
         if (on) {
@@ -305,7 +305,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         webView.onResume()
-        if (immersive) setImmersive(true)
+        if (immersive) applyImmersive(true)
     }
 
     override fun onStop() {
@@ -340,7 +340,7 @@ class MainActivity : ComponentActivity() {
         fun toggleImmersive(): Boolean {
             val next = !immersive
             immersive = next
-            runOnUiThread { setImmersive(next) }
+            runOnUiThread { applyImmersive(next) }
             return next
         }
 
